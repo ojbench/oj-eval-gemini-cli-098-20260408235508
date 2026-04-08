@@ -33,6 +33,13 @@ void reverseInorder(TreeNode* root, int& cnt, int& ans) {
     reverseInorder(root->left, cnt, ans);
 }
 
+void deleteTree(TreeNode* root) {
+    if (!root) return;
+    deleteTree(root->left);
+    deleteTree(root->right);
+    delete root;
+}
+
 int main() {
     vector<int> nums;
     int val;
@@ -53,6 +60,8 @@ int main() {
     int ans = -1;
     reverseInorder(root, cnt, ans);
     cout << ans << endl;
+    
+    deleteTree(root);
     
     return 0;
 }
